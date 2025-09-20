@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post | BlogSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .sidebar.collapsed {
+            width: 80px;
+        }
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+        .main-content {
+            transition: all 0.3s ease;
+            margin-left: 16rem; /* 64px sidebar width */
+            width: calc(100% - 16rem);
+        }
+        .main-content.expanded {
+            margin-left: 5rem; /* 80px collapsed width */
+            width: calc(100% - 5rem);
+        }
+        #editor {
+            height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar bg-white shadow-md w-64 fixed h-full flex flex-col z-50">
+            <div class="p-4 border-b border-gray-200">
+                <a href="index.html" class="flex items-center">
+                    <i data-feather="edit-3" class="text-indigo-600 w-6 h-6"></i>
+                    <span class="ml-2 text-xl font-bold gradient-text nav-text">BlogSphere</span>
+                </a>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="p-4 space-y-2">
+                    <a href="dashboard.html" class="flex items-center px-3 py-2 rounded hover:bg-gray-100">
+                        <i data-feather="home" class="w-5 h-5"></i>
+                        <span class="ml-2 nav-text">Dashboard</span>
+                    </a>
+                    <a href="create-post.html" class="flex items-center px-3 py-2 rounded hover:bg-gray-100 bg-indigo-50">
+                        <i data-feather="edit" class="w-5 h-5"></i>
+                        <span class="ml-2 nav-text">Create Post</span>
+                    </a>
+                    <a href="my-posts.html" class="flex items-center px-3 py-2 rounded hover:bg-gray-100">
+                        <i data-feather="file-text" class="w-5 h-5"></i>
+                        <span class="ml-2 nav-text">My Posts</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center px-3 py-2 rounded hover:bg-gray-100">
+                        <i data-feather="settings" class="w-5 h-5"></i>
+                        <span class="ml-2 nav-text">Settings</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main" class="main-content p-8 flex-1">
+            <h1 class="text-3xl font-bold text-gray-900 mb-6">Create a New Post</h1>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2" for="title">Title</label>
+                    <input type="text" id="title" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter post title">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2" for="category">Category</label>
+                    <select id="category" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">Select Category</option>
+                        <option value="technology">Technology</option>
+                        <option value="travel">Travel</option>
+                        <option value="food">Food</option>
+                        <option value="lifestyle">Lifestyle</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-medium mb-2">Content</label>
+                    <div id="editor" class="bg-white border rounded-lg"></div>
+                </div>
+                <button type="submit" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Publish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script>
+        // Initialize Feather icons
+        feather.replace();
+
+        // Initialize Quill editor
+        const quill = new Quill('#editor', {
+            theme: 'snow',
+            placeholder: 'Write your post here...',
+            modules: {
+                toolbar: [
+                    [{ header: [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline'],
+                    ['link', 'image', 'blockquote', 'code-block'],
+                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    [{ align: [] }],
+                    ['clean']
+                ]
+            }
+        });
+    </script>
+</body>
+</html>

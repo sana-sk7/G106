@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | BlogSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sidebar {
+            transition: all 0.3s ease;
+        }
+        .sidebar.collapsed {
+            width: 80px;
+        }
+        .sidebar.collapsed .nav-text {
+            display: none;
+        }
+        .main-content {
+            transition: all 0.3s ease;
+        }
+        .main-content.expanded {
+            margin-left: 80px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar bg-white shadow-md w-64 fixed h-full flex flex-col z-50">
+            <div class="p-4 border-b border-gray-200">
+                <a href="index.html" class="flex items-center">
+                    <i data-feather="edit-3" class="text-indigo-600 w-6 h-6"></i>
+                    <span class="ml-2 text-xl font-bold gradient-text nav-text">BlogSphere</span>
+                </a>
+            </div>
+            <div class="flex-1 overflow-y-auto">
+                <nav class="p-4 space-y-1">
+                    <a href="dashboard.html" class="flex items-center px-4 py-3 text-sm font-medium text-white bg-indigo-600 rounded-lg">
+                        <i data-feather="home" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Dashboard</span>
+                    </a>
+                    <a href="posts.html" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i data-feather="file-text" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Posts</span>
+                    </a>
+                    <a href="categories.html" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i data-feather="layers" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Categories</span>
+                    </a>
+                    <a href="comments.html" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i data-feather="message-square" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Comments</span>
+                    </a>
+                    <a href="profile.html" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i data-feather="user" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Profile</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                        <i data-feather="settings" class="w-5 h-5"></i>
+                        <span class="ml-3 nav-text">Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="p-4 border-t border-gray-200">
+                <button onclick="toggleSidebar()" class="flex items-center justify-center w-full px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i data-feather="chevron-left" class="w-5 h-5"></i>
+                    <span class="ml-3 nav-text">Collapse</span>
+                </button>
+                <a href="index.html" class="flex items-center px-4 py-3 mt-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg">
+                    <i data-feather="log-out" class="w-5 h-5"></i>
+                    <span class="ml-3 nav-text">Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content" class="main-content flex-1 flex flex-col ml-64">
+            <!-- Top Navigation -->
+            <header class="bg-white shadow-sm z-40">
+                <div class="flex justify-between items-center px-6 py-4">
+                    <div>
+                        <h1 class="text-xl font-semibold text-gray-900">Dashboard</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 text-gray-500 hover:text-gray-700 focus:outline-none">
+                            <i data-feather="bell"></i>
+                        </button>
+                        <div class="relative">
+                            <button id="user-menu-button" class="flex items-center space-x-2 focus:outline-none">
+                                <img src="http://static.photos/people/200x200/5" alt="User" class="w-8 h-8 rounded-full">
+                                <span class="hidden md:inline-block font-medium text-gray-700">John Doe</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <!-- Stats Card 1 -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-indigo-100 text-indigo-600 mr-4">
+                                <i data-feather="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Posts</p>
+                                <p class="text-2xl font-semibold text-gray-900">24</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Card 2 -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                                <i data-feather="eye" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Total Views</p>
+                                <p class="text-2xl font-semibold text-gray-900">1,245</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Card 3 -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                                <i data-feather="message-square" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Comments</p>
+                                <p class="text-2xl font-semibold text-gray-900">56</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats Card 4 -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                                <i data-feather="users" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Followers</p>
+                                <p class="text-2xl font-semibold text-gray-900">128</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="bg-white rounded-lg shadow mb-6">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold text-gray-900">Recent Posts</h2>
+                            <a href="posts.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View All</a>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-gray-200">
+                        <!-- Post 1 -->
+                        <div class="p-6 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-medium text-gray-900">The Future of Web Development</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Published on May 15, 2023</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-gray-500 hover:text-indigo-600">
+                                        <i data-feather="edit-2" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 text-gray-500 hover:text-red-600">
+                                        <i data-feather="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Technology</span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i> 245 views
+                                </span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="message-square" class="w-4 h-4 mr-1"></i> 12 comments
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 2 -->
+                        <div class="p-6 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-medium text-gray-900">Getting Started with React</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Published on April 28, 2023</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-gray-500 hover:text-indigo-600">
+                                        <i data-feather="edit-2" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 text-gray-500 hover:text-red-600">
+                                        <i data-feather="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Technology</span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i> 189 views
+                                </span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="message-square" class="w-4 h-4 mr-1"></i> 8 comments
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- Post 3 -->
+                        <div class="p-6 hover:bg-gray-50 transition">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-lg font-medium text-gray-900">My Travel Experience in Japan</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Published on March 10, 2023</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 text-gray-500 hover:text-indigo-600">
+                                        <i data-feather="edit-2" class="w-4 h-4"></i>
+                                    </button>
+                                    <button class="p-2 text-gray-500 hover:text-red-600">
+                                        <i data-feather="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Travel</span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="eye" class="w-4 h-4 mr-1"></i> 312 views
+                                </span>
+                                <span class="ml-4 flex items-center">
+                                    <i data-feather="message-square" class="w-4 h-4 mr-1"></i> 15 comments
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Comments -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold text-gray-900">Recent Comments</h2>
+                            <a href="comments.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View All</a>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-gray-200">
+                        <!-- Comment 1 -->
+                        <div class="p-6 hover:bg-gray-50 transition">
+                            <div class="flex items-start">
+                                <img src="http://static.photos/people/200x200/6" alt="User" class="w-10 h-10 rounded-full mr-4">
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-900">Sarah Johnson</h4>
+                                            <p class="text-xs text-gray-500">2 days ago</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-gray-500 hover:text-green-600">
+                                                <i data-feather="check" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-1 text-gray-500 hover:text-red-600">
+                                                <i data-feather="x" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p class="mt-2 text-sm text-gray-600">
+                                        Great post! I've been using React for a while now and this really helped clarify some concepts for me.
+                                    </p>
+                                    <p class="mt-2 text-xs text-indigo-600">
+                                        On: <a href="#" class="hover:underline">Getting Started with React</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Comment 2 -->
+                        <div class="p-6 hover:bg-gray-50 transition">
+                            <div class="flex items-start">
+                                <img src="http://static.photos/people/200x200/7" alt="User" class="w-10 h-10 rounded-full mr-4">
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-900">Michael Chen</h4>
+                                            <p class="text-xs text-gray-500">5 days ago</p>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-gray-500 hover:text-green-600">
+                                                <i data-feather="check" class="w-4 h-4"></i>
+                                            </button>
+                                            <button class="p-1 text-gray-500 hover:text-red-600">
+                                                <i data-feather="x" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p class="mt-2 text-sm text-gray-600">
+                                        I'm planning a trip to Japan next year. Do you have any recommendations for off-the-beaten-path destinations?
+                                    </p>
+                                    <p class="mt-2 text-xs text-indigo-600">
+                                        On: <a href="#" class="hover:underline">My Travel Experience in Japan</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+            
+            const chevron = sidebar.querySelector('button i');
+            if (sidebar.classList.contains('collapsed')) {
+                chevron.setAttribute('data-feather', 'chevron-right');
+            } else {
+                chevron.setAttribute('data-feather', 'chevron-left');
+            }
+            feather.replace();
+        }
+        
+        feather.replace();
+    </script>
+</body>
+</html>
